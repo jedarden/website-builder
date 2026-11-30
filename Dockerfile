@@ -8,7 +8,7 @@
 # node:22 (full, not -slim) deliberately: this image serves the *generic*
 # website-build template, and downstream sites may need the toolchain the slim
 # image drops. Revisit -slim only with every consumer's build verified.
-FROM node:22@sha256:e13726ca604184d7a91fcacab1fc09eefd642dc28e79ac34e85540dd93b78cfb
+FROM node:22@sha256:7c400d78797d8cbe3f6bb21d2227b86af4cd24b0014cc9f62ff989cc16de988e
 
 # git: the template's clone step. curl and zstd are explicit even though the
 # base carries them today: curl signs the ARMOR S3 cache requests
@@ -24,7 +24,7 @@ RUN apt-get update -qq \
 
 # wrangler: pinned exactly. The deploy step calls `wrangler` from PATH —
 # bumping this pin is a release of this image, not a per-build download.
-RUN npm install -g wrangler@4.162.0 \
+RUN npm install -g wrangler@4.169.1 \
   && wrangler --version
 
 # CI hygiene: no telemetry, no update-notifier chatter in build logs.
